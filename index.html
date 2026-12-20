@@ -75,4 +75,32 @@ function loadVoices(){let vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 drawReminders();
+</script><script>
+const JARVIS_API = "https://jarvis-ai.julius-1243.workers.dev/";
+
+async function jarvisAI(nachricht) {
+  try {
+    const antwort = await fetch(JARVIS_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: [
+          { role: "user", content: nachricht }
+        ]
+      })
+    });
+
+    const daten = await antwort.json();
+
+    if (!antwort.ok) {
+      throw new Error(daten.details || daten.error || "KI-Fehler");
+    }
+
+    return daten.reply;
+  } catch (fehler) {
+    return "Verbindungsfehler: " + fehler.message;
+  }
+}
 </script></body></html>
