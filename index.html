@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.webmanifest"><title>JARVIS Ultimate</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#0d1d2e;--line:#24415b;--cyan:#68d5ff;--muted:#9bb2c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#19466a 0,#0a1a2b 40%,#050b13 100%);color:#eaf6ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:820px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:15px 0}.eyebrow{font-size:10px;letter-spacing:.32em;color:#83dfff}h1{font-size:34px;letter-spacing:.22em;margin:8px 0 3px;font-weight:500}.subtitle{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.core{width:142px;height:142px;border-radius:50%;margin:24px auto 15px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,#2878a6,#103653 57%,#071725 73%);border:1px solid #68d5ff;box-shadow:0 0 28px #28a9ed66,inset 0 0 24px #78dfff44}
+.core:before,.core:after{content:"";position:absolute;inset:-10px;border:1px solid #63cfff66;border-radius:50%}.core:after{inset:-19px;border-color:#63cfff2b}.core span{font-size:32px;letter-spacing:.12em;text-shadow:0 0 16px #a5eaff}
+.status{text-align:center;color:#9be2ff;font-size:13px;min-height:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#0d1d2e;border:1px solid var(--line);border-radius:16px;padding:13px;min-height:82px}.tile b{display:block;font-size:13px;color:#c5edff;margin-bottom:5px}.tile span{font-size:12px;color:var(--muted)}
+.panel{background:#0d1d2eef;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 12px 32px #0003}
+h2{font-size:14px;letter-spacing:.06em;color:#c5edff;margin:0 0 11px}.chat{height:250px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:90%;padding:11px 13px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}.bot{align-self:flex-start;background:#112c43;border:1px solid #245170}.user{align-self:flex-end;background:#164263;border:1px solid #317aa4}
+.controls{display:flex;gap:8px;margin-top:11px}input,textarea,select{min-width:0;width:100%;background:#071321;color:#f1f8ff;border:1px solid #2a4964;border-radius:11px;padding:12px;font:inherit;font-size:14px}input{flex:1}
+button{background:#123a58;color:#eaf8ff;border:1px solid #347ba2;border-radius:11px;padding:11px 13px;font-size:13px;font-weight:600}button.primary{background:linear-gradient(135deg,#087eb8,#14507c);border-color:#52c9ff}.wide{width:100%;padding:15px;font-size:15px;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:110px}
+.small{font-size:11px;line-height:1.5;color:var(--muted);margin:9px 0 0}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{font-size:12px;padding:9px}
+ul{padding-left:18px;margin:8px 0;color:#c3d6e5;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#66849e;font-size:10px;padding:18px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">PERSÖNLICHER KI-ASSISTENT</div><h1>J.A.R.V.I.S.</h1><div class="subtitle">ULTIMATE • SYSTEM ONLINE</div></header>
+<div class="core"><span>J</span></div><div class="status" id="status">Bereit. Ich höre zu, wenn Sie das Mikrofon aktivieren.</div>
+<div class="grid">
+<div class="tile"><b>SPRACHE</b><span>Sprachsteuerung & Sprachausgabe</span></div>
+<div class="tile"><b>WHATSAPP</b><span>Nachrichten vorbereiten</span></div>
+<div class="tile"><b>ORGANISATION</b><span>Lokale Erinnerungen</span></div>
+<div class="tile"><b>INFORMATION</b><span>Uhrzeit, Datum & Wetter</span></div>
+</div>
+<section class="panel"><h2>ASSISTENTEN-KONSOLE</h2><div class="chat" id="chat" aria-live="polite"><div class="msg bot">Guten Tag. JARVIS ist einsatzbereit. Wie kann ich Ihnen behilflich sein?</div></div>
+<div class="controls"><input id="entry" placeholder="Anweisung eingeben …" autocomplete="off"><button class="primary" id="send">Senden</button></div>
+<button class="primary wide" id="mic">🎙️ Sprachsteuerung aktivieren</button>
+<p class="small">Die Mikrofonfunktion benötigt eine unterstützte Safari-Version und Ihre Freigabe. Ein dauerhaftes Aktivierungswort im Hintergrund wird von iPadOS für normale Web-Apps nicht zugelassen.</p></section>
+<section class="panel"><h2>SCHNELLZUGRIFF</h2><div class="quick">
+<button data-cmd="Wie spät ist es?">Uhrzeit</button><button data-cmd="Wie ist das Wetter?">Wetter</button><button data-cmd="Welche Erinnerungen habe ich?">Erinnerungen</button><button data-cmd="WhatsApp an: ">WhatsApp vorbereiten</button><button data-cmd="Hilfe">Befehle</button></div></section>
+<section class="panel"><h2>ERINNERUNGEN</h2><div id="reminders" class="small">Noch keine Erinnerungen gespeichert.</div><div class="row" style="margin-top:10px"><button id="clearReminders">Alle löschen</button></div></section>
+<section class="panel"><h2>SYSTEM & STIMME</h2><label class="small" for="voice">Bevorzugte deutsche Stimme (falls vom iPad angeboten)</label><select id="voice"><option value="">Automatisch auswählen</option></select>
+<p class="small">JARVIS wählt eine verfügbare deutsche männliche Stimme, sofern Safari/iPadOS eine anbietet. Die tatsächliche Auswahl hängt von den installierten Systemstimmen ab.</p></section>
+<section class="panel"><h2>TRANSPARENTE FUNKTIONSGRENZEN</h2>
+<ul><li>Diese kostenlose Version kann Sprache, Uhrzeit, Wetter, lokale Erinnerungen und WhatsApp-Entwürfe.</li><li>WhatsApp öffnet sich mit dem Nachrichtentext; Kontaktwahl und Versand bestätigen Sie selbst.</li><li>Eine KI auf ChatGPT-Niveau für freie Gespräche und eigenständige Internetrecherche ist noch nicht angebunden. Dafür wird ein KI-Dienst benötigt; kostenlose Tarife sind begrenzt und nicht garantiert.</li><li>Keine API-Schlüssel in diese App eintragen. Schlüssel im Browser wären nicht sicher.</li><li>Erinnerungen bleiben lokal auf diesem Gerät und lösen noch keine Push-Mitteilungen aus.</li></ul></section>
+<footer>JARVIS ULTIMATE • Lokale Web-App • Version 2.0</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),chat=$('chat');
+function status(t){$('status').textContent=t}
+function add(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function chosenVoice(){let voices=speechSynthesis.getVoices(),sel=$('voice').value;return voices.find(v=>v.name===sel)||voices.find(v=>/^de/i.test(v.lang)&&/male|männ|markus|hans|stefan|daniel|thomas/i.test(v.name))||voices.find(v=>/^de/i.test(v.lang))}
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.94;u.pitch=.88;let v=chosenVoice();if(v)u.voice=v;speechSynthesis.speak(u)}
+function respond(t){add(t);status('System bereit.');speak(t)}
+function getReminders(){try{return JSON.parse(localStorage.getItem('jarvis_ultimate_reminders')||'[]')}catch{return []}}
+function drawReminders(){let a=getReminders();$('reminders').textContent=a.length?a.map((x,i)=>(i+1)+'. '+x).join('\n'):'Noch keine Erinnerungen gespeichert.'}
+function storeReminder(t){let a=getReminders();a.push(t);localStorage.setItem('jarvis_ultimate_reminders',JSON.stringify(a));drawReminders()}
+async function getWeather(){try{let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name=Lennestadt&count=1&language=de&format=json');let j=await g.json();if(!j.results?.length)return'Ich konnte den Wetterstandort nicht ermitteln.';let p=j.results[0];let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,apparent_temperature,precipitation,weather_code&timezone=auto`);let w=(await r.json()).current;return `Aktuelle Wetterdaten für ${p.name}: ${Math.round(w.temperature_2m)} Grad Celsius, gefühlt ${Math.round(w.apparent_temperature)} Grad. Niederschlag aktuell: ${w.precipitation} Millimeter.`}catch{return'Die Wetterdaten sind momentan nicht erreichbar.'}}
+async function handle(raw){let t=raw.trim();if(!t)return;add(t,'user');$('entry').value='';let s=t.toLowerCase();
+if(/hilfe|befehle|was kannst/.test(s)){respond('Ich kann Uhrzeit und Datum nennen, das Wetter für Lennestadt abrufen, Erinnerungen lokal speichern und WhatsApp-Nachrichten vorbereiten. Für offene Wissensfragen ist eine zusätzliche KI-Anbindung erforderlich.');return}
+if(/uhrzeit|wie spät|datum|welcher tag/.test(s)){respond('Es ist '+new Date().toLocaleString('de-DE',{weekday:'long',day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})+'.');return}
+if(/wetter/.test(s)){status('Wetterdaten werden abgerufen …');respond(await getWeather());return}
+if(/erinnerung|erinnere/.test(s)){if(/welche|zeige|liste|habe ich/.test(s)){let a=getReminders();respond(a.length?'Ihre gespeicherten Erinnerungen: '+a.join('; '):'Es sind derzeit keine Erinnerungen gespeichert.');return}let v=t.replace(/^(jarvis[, ]*)?/i,'').replace(/erinnere mich( daran)?(, dass| an)?/i,'').replace(/erinnerung( speichern)?/i,'').trim();if(!v)v='Neue Erinnerung';storeReminder(v);respond('Die Erinnerung wurde auf diesem iPad gespeichert.');return}
+if(/whatsapp|nachricht/.test(s)){let v=t.replace(/^(jarvis[, ]*)?/i,'').replace(/(bereite|erstelle|schreibe|sende|öffne)?\s*(eine?\s*)?(whatsapp|nachricht)(\s+an)?/i,'').trim();if(!v){respond('Bitte nennen Sie den Empfänger und den Nachrichtentext. Beispiel: WhatsApp an Fabio: Ich komme zehn Minuten später.');return}let recipient='',message=v;let m=v.match(/^([^:]+):\s*(.+)$/);if(m){recipient=m[1].trim();message=m[2].trim()}let url='https://wa.me/?text='+encodeURIComponent(message);add('Entwurf: '+(recipient?'An '+recipient+'\n':'')+message);status('WhatsApp-Entwurf bereit.');speak('Der Nachrichtenentwurf ist vorbereitet. Bitte prüfen Sie ihn vor dem Versand.');setTimeout(()=>{if(confirm('WhatsApp mit diesem Text öffnen?'))location.href=url},200);return}
+if(/hallo|guten tag|guten morgen|guten abend/.test(s)){respond('Guten Tag. Ich stehe Ihnen zur Verfügung.');return}
+respond('Ich habe Ihre Anweisung erhalten. Für diese Anfrage benötige ich jedoch eine leistungsfähige KI-Anbindung. Diese Version arbeitet bewusst ohne kostenpflichtigen Schlüssel und kann deshalb noch keine beliebigen Fragen wie ChatGPT beantworten.');}
+$('send').onclick=()=>handle($('entry').value);$('entry').addEventListener('keydown',e=>{if(e.key==='Enter')handle($('entry').value)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{if(b.dataset.cmd.endsWith(': ')){$('entry').value=b.dataset.cmd;$('entry').focus()}else handle(b.dataset.cmd)});
+$('clearReminders').onclick=()=>{if(confirm('Alle gespeicherten Erinnerungen löschen?')){localStorage.removeItem('jarvis_ultimate_reminders');drawReminders();status('Erinnerungen gelöscht.')}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR){respond('Die Spracherkennung wird von diesem Browser nicht unterstützt. Bitte verwenden Sie das Eingabefeld.');return}let r=new SR();r.lang='de-DE';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>status('Ich höre zu …');r.onerror=()=>status('Mikrofon nicht verfügbar. Bitte Berechtigung prüfen.');r.onresult=e=>handle(e.results[0][0].transcript);r.onend=()=>{if($('status').textContent==='Ich höre zu …')status('System bereit.')};r.start()};
+function loadVoices(){let vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));let sel=$('voice');let old=sel.value;sel.innerHTML='<option value="">Automatisch auswählen</option>';vs.forEach(v=>{let o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});sel.value=old}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+drawReminders();
+</script></body></html>
